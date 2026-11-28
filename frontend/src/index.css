@@ -1,73 +1,175 @@
+/* ===== 設計變數：顏色、圓角、陰影、間距、字級集中在這裡。主色與 App 圖示、manifest theme_color 一致（#3366ff）。 ===== */
 :root {
   color-scheme: light;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-primary: #3366ff;
+  --color-primary-strong: #2952cc;
+  --color-primary-soft: #eef2ff;
+  --color-primary-ink: #2a4bb3;
+  --color-warm: #b45309;          /* 價位、暖色標籤；白底對比約 5:1 */
+  --color-warm-soft: #fff4e0;
+  --color-star: #d97706;          /* 星星圖示（裝飾用，數字另有文字） */
+  --color-text: #1a1a1a;
+  --color-text-muted: #5b6270;    /* 白底對比約 6:1 */
+  --color-border: #e3e6ee;
+  --color-surface: #ffffff;
+  --color-page: #f4f6fb;
+  --color-success-ink: #17702b;
+  --color-success-soft: #e6f4ea;
+  --color-danger: #b00020;
+  --color-danger-soft: #fdecef;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+
+  --text-sm: 0.875rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.05rem;
+
+  --touch-min: 2.75rem;           /* 44px，最小點擊區 */
+
+  font-family: system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #f7f7f8;
-  color: #1a1a1a;
+  background: var(--color-page);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ===== 頁面骨架：整頁不再外框白卡片，改為滿版底色＋分區卡片 ===== */
 .app {
   max-width: 1080px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin: 0 auto;
+  padding: 0 var(--space-3) var(--space-5);
 }
 
+@media (min-width: 768px) {
+  .app {
+    padding: 0 var(--space-5) 2.5rem;
+  }
+}
+
+/* ===== 品牌標題列 ===== */
 .app-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 calc(var(--space-3) * -1) var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(135deg, #3366ff 0%, #2a4fd6 100%);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .app-header {
+    margin: 0 calc(var(--space-5) * -1) var(--space-5);
+    padding: var(--space-5) var(--space-5) 1.5rem;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
+
+.app-brand {
+  flex: 1 1 14rem;
+  min-width: 0;
 }
 
 .app-header h1 {
   margin: 0;
-  flex: 1 1 14rem;
-  min-width: 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+.app-subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: #fff;
+  opacity: 0.92;
 }
 
 .install-app-button {
   flex: 0 0 auto;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid #3366ff;
-  border-radius: 6px;
-  background: #3366ff;
-  color: #fff;
+  min-height: var(--touch-min);
+  padding: 0.4rem 1rem;
+  border: 1px solid #fff;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--color-primary-strong);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
-  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .install-app-button:hover {
-  background: #2952cc;
-  border-color: #2952cc;
+  background: var(--color-primary-soft);
+}
+
+.install-app-button:active {
+  transform: scale(0.97);
 }
 
 .install-app-button:focus-visible {
-  outline: 3px solid #1a1a1a;
+  outline: 3px solid #fff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-primary-strong);
+}
+
+/* ===== 篩選區：地點、半徑、分類、排序等收在兩張卡片裡 ===== */
+.location-picker,
+.controls {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .location-picker {
-  margin: 1rem 0;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-4);
 }
 
 .location-picker label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
   font-weight: 600;
 }
 
 .location-picker-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .location-search-container {
@@ -78,262 +180,451 @@ body {
 .location-search-container .location-search-input {
   display: block;
   width: 100%;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.95rem;
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c5cad6;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: var(--text-base);
   box-sizing: border-box;
 }
 
 .location-listbox {
   position: absolute;
   z-index: 10;
-  top: calc(100% + 2px);
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
   width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 0.25rem 0;
+  padding: var(--space-1) 0;
   list-style: none;
   background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
   max-height: 280px;
   overflow-y: auto;
 }
 
 .location-option {
-  padding: 0.45rem 0.75rem;
-  font-size: 0.9rem;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
 .location-option:hover,
 .location-option-active {
-  background: #eef2ff;
-  color: #3344aa;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
 }
 
 .location-data-attribution {
-  margin: 0.4rem 0 0;
-  color: #888;
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 
 .google-search-details {
-  margin-top: 0.6rem;
+  margin-top: var(--space-3);
 }
 
 .google-search-details summary {
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
   cursor: pointer;
-  font-size: 0.85rem;
-  color: #3366ff;
+  font-size: var(--text-sm);
+  color: var(--color-primary-ink);
 }
 
 .google-search-details .google-search-container {
-  margin-top: 0.4rem;
+  margin-top: var(--space-2);
 }
 
 .use-current-location-button {
   flex: 0 0 auto;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid #3366ff;
-  border-radius: 6px;
+  min-height: var(--touch-min);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
   background: #fff;
-  color: #3366ff;
+  color: var(--color-primary-ink);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .use-current-location-button:hover:not(:disabled) {
-  background: #eef2ff;
+  background: var(--color-primary-soft);
 }
 
 .use-current-location-button:disabled {
-  border-color: #ccc;
-  color: #999;
+  border-color: #c5cad6;
+  color: #6b7280;
   cursor: not-allowed;
 }
 
 .location-geo-error {
-  margin: 0.5rem 0 0;
-  color: #b00020;
-  font-size: 0.85rem;
+  margin: var(--space-2) 0 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
 }
 
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: var(--space-3) var(--space-4);
   align-items: center;
-  margin: 1rem 0;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4);
 }
 
-.category-filter select {
-  margin-left: 0.5rem;
-  padding: 0.3rem;
+.controls > * {
+  min-width: 0;
+}
+
+.sort-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-control > label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-left: var(--space-1);
+}
+
+.sort-control > label:first-child {
+  margin-left: 0;
+}
+
+.sort-control select {
+  min-height: var(--touch-min);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #c5cad6;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.radius-control {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.radius-control label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.radius-control input[type='range'] {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: var(--touch-min);
+  accent-color: var(--color-primary);
+}
+
+.radius-value {
+  min-width: 3.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.open-now-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 1px solid #c5cad6;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.open-now-control input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+/* 分類晶片：窄螢幕整列一行、橫向捲動；寬螢幕自然排列。觸控目標至少 44px。 */
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.category-filter-label {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 2px var(--space-1);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.category-chip {
+  flex: 0 0 auto;
+  min-height: var(--touch-min);
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--color-primary-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.category-chip:hover:not(.is-active) {
+  background: var(--color-primary-soft);
+}
+
+.category-chip:active {
+  transform: scale(0.97);
+}
+
+.category-chip.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.draw-candidates-button,
+.clear-filters-button {
+  min-height: var(--touch-min);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .draw-candidates-button {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid #3366ff;
-  border-radius: 6px;
-  background: #fff;
-  color: #3366ff;
-  cursor: pointer;
-  font-size: 0.9rem;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
 }
 
 .draw-candidates-button:hover:not(:disabled) {
-  background: #eef2ff;
+  background: var(--color-primary-strong);
 }
 
 .draw-candidates-button:disabled {
-  border-color: #ccc;
-  color: #999;
+  border-color: #c5cad6;
+  background: #e5e7eb;
+  color: #6b7280;
   cursor: not-allowed;
 }
 
+.clear-filters-button {
+  border: 1px solid #9aa1b0;
+  background: #fff;
+  color: var(--color-text);
+}
+
+.clear-filters-button:hover {
+  background: #f3f4f6;
+}
+
+/* ===== 候選與收藏 ===== */
 .candidate-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-  padding: 0.6rem 0.75rem;
-  background: #eef2ff;
-  border-radius: 6px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary-soft);
+  border: 1px solid #d6dfff;
+  border-radius: var(--radius-md);
 }
 
 .candidate-banner-text {
   margin: 0;
-  color: #3344aa;
-  font-size: 0.9rem;
+  color: var(--color-primary-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .candidate-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
   flex: 0 0 auto;
 }
 
 .candidate-actions button {
-  padding: 0.3rem 0.6rem;
-  border: 1px solid #3366ff;
-  border-radius: 6px;
+  min-height: var(--touch-min);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
   background: #fff;
-  color: #3366ff;
+  color: var(--color-primary-ink);
   cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.candidate-actions button:hover {
-  background: #e3e9ff;
-}
-
-.radius-control {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.radius-control label {
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
-.radius-control input[type='range'] {
-  width: 220px;
-  accent-color: #3366ff;
-}
-
-.radius-value {
-  min-width: 3.5rem;
-  color: #3344aa;
-  font-variant-numeric: tabular-nums;
-}
-
-.restaurant-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-}
-
-.favorite-button,
-.favorite-map-link,
-.favorite-remove,
-.load-more-button,
-.favorites-toggle {
-  padding: 0.3rem 0.6rem;
-  border: 1px solid #3366ff;
-  border-radius: 6px;
-  background: #fff;
-  color: #3366ff;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.favorite-button-active {
-  background: #fff7e0;
-  border-color: #d48806;
-  color: #ad4e00;
-}
-
-.load-more-button {
-  margin-top: 0.75rem;
-  width: 100%;
+.candidate-actions button:hover {
+  background: #dfe7ff;
 }
 
 .favorites-panel {
-  margin: 1rem 0;
-  padding: 0.75rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background: #fafafa;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .favorites-toggle {
   width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: 600;
   text-align: left;
+  cursor: pointer;
+}
+
+.favorites-toggle:hover {
+  background: var(--color-primary-soft);
 }
 
 .favorites-list {
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: var(--space-3) 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .favorite-item {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .favorite-info {
   flex: 1 1 260px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .favorite-info strong {
-  color: #1a1a1a;
+  color: var(--color-text);
 }
 
 .favorite-info span {
-  color: #666;
+  color: var(--color-text-muted);
 }
 
+.favorite-button,
+.favorite-map-link,
+.favorite-remove,
+.load-more-button {
+  min-height: var(--touch-min);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--color-primary-ink);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.favorite-button:hover,
+.favorite-map-link:hover,
+.favorite-remove:hover,
+.load-more-button:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.favorite-button:active,
+.favorite-map-link:active,
+.favorite-remove:active,
+.load-more-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.favorite-button-active {
+  background: var(--color-warm-soft);
+  border-color: var(--color-warm);
+  color: var(--color-warm);
+}
+
+.favorite-button-active:hover {
+  background: #ffe9c2;
+}
+
+.load-more-button {
+  margin-top: var(--space-3);
+  width: 100%;
+  background: var(--color-surface);
+}
+
+.load-more-button:disabled {
+  border-color: #c5cad6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* ===== 版面：手機單欄（地圖在上、清單在下），桌機 ≥768px 左右並排 ===== */
 .layout {
   display: flex;
   flex-direction: column-reverse;
-  gap: 1.5rem;
+  gap: var(--space-4);
 }
 
 .list-column,
@@ -345,36 +636,36 @@ body {
   .layout {
     flex-direction: row;
     align-items: flex-start;
+    gap: var(--space-4);
   }
 
   .list-column {
     flex: 1 1 50%;
-    max-height: 640px;
+    max-height: min(640px, calc(100dvh - 2rem));
     overflow-y: auto;
+    padding-right: var(--space-1);
+    scrollbar-gutter: stable;
   }
 
   .map-column {
     flex: 1 1 50%;
     position: sticky;
-    top: 1rem;
+    top: var(--space-4);
   }
 }
 
 .map-section {
-  margin: 1rem 0;
-}
-
-@media (min-width: 768px) {
-  .map-section {
-    margin: 0;
-  }
+  margin: 0;
 }
 
 .map-container {
   width: 100%;
   height: 320px;
-  background: #e8e8e8;
-  border-radius: 6px;
+  background: #e5e8ef;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 @media (min-width: 768px) {
@@ -383,182 +674,275 @@ body {
   }
 }
 
+/* ===== 餐廳卡片 ===== */
 .restaurant-list {
   list-style: none;
   padding: 0;
-  margin: 1rem 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .restaurant-card {
   display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  border-bottom: 1px solid #eee;
-  padding: 0.75rem 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.restaurant-card:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .restaurant-card-selected {
-  background: #eef2ff;
-  border-radius: 6px;
-  padding: 0.75rem 0.5rem;
+  border-color: var(--color-primary);
+  background: #f7f9ff;
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-md);
 }
 
 .restaurant-card-main {
   display: block;
   cursor: pointer;
-  flex: 1 1 auto;
   min-width: 0;
+  border-radius: var(--radius-sm);
 }
 
-.open-maps-link {
-  flex: 0 0 auto;
-  background: none;
-  border: none;
-  color: #3366ff;
-  font-size: 0.85rem;
-  cursor: pointer;
-  padding: 0.15rem 0.3rem;
-  white-space: nowrap;
-}
-
-.open-maps-link:hover {
-  text-decoration: underline;
+.restaurant-card-main:active {
+  transform: scale(0.995);
 }
 
 .restaurant-name {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
-.restaurant-rating,
+.restaurant-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-1);
+  margin: var(--space-1) 0;
+  font-size: var(--text-sm);
+}
+
+.restaurant-rating > span[aria-hidden='true'] {
+  color: var(--color-star);
+  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+}
+
+.rating-number {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.rating-count {
+  color: var(--color-text-muted);
+}
+
+.restaurant-rating > span:not([aria-hidden]):not(.rating-number):not(.rating-count) {
+  color: var(--color-text-muted);
+}
+
 .restaurant-address {
-  margin: 0.15rem 0;
-  color: #444;
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
 }
 
 .category-tag {
   display: inline-block;
-  margin-top: 0.3rem;
-  padding: 0.15rem 0.5rem;
-  background: #eef2ff;
-  color: #3344aa;
-  border-radius: 999px;
-  font-size: 0.8rem;
-}
-
-[role='button']:focus-visible,
-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-  outline: 2px solid #3366ff;
-  outline-offset: 2px;
-}
-
-.error-banner {
-  color: #b00020;
-}
-
-.empty-state {
-  color: #666;
-}
-
-.open-status {
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  margin-top: var(--space-2);
+  padding: 0.15rem 0.6rem;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
-}
-
-.open-status-open {
-  background: #e6f4ea;
-  color: #1e7e34;
-}
-
-.open-status-closed {
-  background: #f1f1f1;
-  color: #666;
 }
 
 .restaurant-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
   align-items: center;
 }
 
-.price-level {
-  color: #b06000;
+.open-status {
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
+.open-status-open {
+  background: var(--color-success-soft);
+  color: var(--color-success-ink);
+}
+
+.open-status-closed {
+  background: #eceef2;
+  color: #4b5563;
+}
+
+.price-level {
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-warm-soft);
+  color: var(--color-warm);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .distance {
-  color: #555;
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
-/* 分類晶片：窄螢幕整列一行、橫向捲動；寬螢幕自然排列。觸控目標至少 2.5rem。 */
-.category-filter {
+.restaurant-card-actions {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 1 1 100%;
-  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
-.category-filter-label {
-  flex: 0 0 auto;
-  font-size: 0.9rem;
-  color: #555;
+.restaurant-card-actions .favorite-button {
+  flex: 1 1 8rem;
 }
 
-.category-chips {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0.4rem;
-  min-width: 0;
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-.category-chip {
-  flex: 0 0 auto;
-  min-height: 2.5rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid #3366ff;
-  border-radius: 999px;
+.open-maps-link {
+  flex: 1 1 8rem;
+  min-height: var(--touch-min);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #c5cad6;
+  border-radius: var(--radius-pill);
   background: #fff;
-  color: #3366ff;
-  font-size: 0.9rem;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.category-chip.is-active {
-  background: #3366ff;
-  color: #fff;
+.open-maps-link:hover {
+  background: #f3f4f6;
 }
 
-.clear-filters-button {
-  min-height: 2.5rem;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid #999;
-  border-radius: 6px;
-  background: #fff;
-  color: #333;
-  font-size: 0.9rem;
-  cursor: pointer;
+.open-maps-link:active {
+  transform: scale(0.97);
 }
 
-.category-chip:focus-visible,
-.clear-filters-button:focus-visible,
-.draw-candidates-button:focus-visible {
-  outline: 2px solid #3366ff;
+/* ===== 焦點、狀態畫面 ===== */
+[role='button']:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-@media (min-width: 768px) {
-  .category-filter {
-    flex: 0 1 auto;
+.restaurant-card-main:focus-visible {
+  outline-offset: 3px;
+}
+
+.error-banner,
+.list-column > div[role='alert'] {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #f3c2cb;
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.list-column > div[role='alert'] button {
+  margin-top: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--color-danger);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.list-column > div[role='alert'] p {
+  margin: 0;
+}
+
+.list-column > p[role='status'] {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.empty-state {
+  margin: var(--space-3) 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px dashed #c5cad6;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 var(--space-3);
+}
+
+.empty-state .clear-filters-button {
+  margin: 0 auto;
+}
+
+/* 載入中骨架：文字提示仍保留在旁邊，骨架只是視覺佔位（aria-hidden）。 */
+.restaurant-skeleton {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.restaurant-skeleton li {
+  height: 7.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, #eceff5 25%, #f6f7fb 50%, #eceff5 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

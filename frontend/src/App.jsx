@@ -201,7 +201,10 @@ export default function App() {
   return (
     <main className="app">
       <header className="app-header">
-        <h1>附近餐廳推薦{location ? `：${location.label}` : ''}</h1>
+        <div className="app-brand">
+          <h1>附近餐廳推薦{location ? `：${location.label}` : ''}</h1>
+          <p className="app-subtitle">選地點，看附近餐廳的 Google 星數、價位與距離</p>
+        </div>
         <InstallButton />
       </header>
 
@@ -307,6 +310,14 @@ export default function App() {
                 <p role="status">
                   {showWakeup ? '正在喚醒伺服器，通常需要十幾秒到幾十秒，請稍候…' : '載入中…'}
                 </p>
+              )}
+
+              {status === 'loading' && !restaurants.length && (
+                <ul className="restaurant-skeleton" aria-hidden="true">
+                  <li />
+                  <li />
+                  <li />
+                </ul>
               )}
 
               {status === 'error' && !restaurants.length && (
