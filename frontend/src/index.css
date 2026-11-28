@@ -115,7 +115,6 @@ body {
   margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
   color: #fff;
-  opacity: 0.92;
 }
 
 .install-app-button {
