@@ -305,6 +305,26 @@ body {
   margin-left: 0;
 }
 
+/* 手機：每組「標籤｜下拉」固定同一行，三組各佔一行，不會錯位。 */
+@media (max-width: 767px) {
+  .sort-control {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .sort-control > label,
+  .sort-control > label:first-child {
+    margin-left: 0;
+  }
+
+  .sort-control select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 .sort-control select {
   min-height: var(--touch-min);
   padding: 0.35rem 0.6rem;
@@ -367,7 +387,7 @@ body {
   accent-color: var(--color-primary);
 }
 
-/* 分類晶片：窄螢幕整列一行、橫向捲動；寬螢幕自然排列。觸控目標至少 44px。 */
+/* 分類晶片：全部尺寸都自動換行，不橫向捲動、不被切掉。觸控目標至少 44px。 */
 .category-filter {
   display: flex;
   align-items: center;
@@ -385,17 +405,10 @@ body {
 
 .category-chips {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: var(--space-2);
   min-width: 0;
-  overflow-x: auto;
   padding: 2px 2px var(--space-1);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.category-chips::-webkit-scrollbar {
-  display: none;
 }
 
 .category-chip {
