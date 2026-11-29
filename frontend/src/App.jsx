@@ -205,6 +205,17 @@ export default function App() {
           <h1>附近餐廳推薦{location ? `：${location.label}` : ''}</h1>
           <p className="app-subtitle">選地點，看附近餐廳的 Google 星數、價位與距離</p>
         </div>
+        <svg className="night-lanterns" viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+          {[60, 160, 260].map((x) => (
+            <g key={x} className="lantern-swing">
+              <line x1={x} y1="0" x2={x} y2="14" stroke="#fed7aa" strokeWidth="1.5" />
+              <rect x={x - 6} y="12" width="12" height="4" rx="1" fill="#fde68a" />
+              <ellipse cx={x} cy="34" rx="16" ry="20" fill="#f97316" stroke="#fde68a" strokeWidth="1.5" />
+              <rect x={x - 5} y="52" width="10" height="4" rx="1" fill="#fde68a" />
+              <line x1={x} y1="56" x2={x} y2="64" stroke="#fed7aa" strokeWidth="1.5" />
+            </g>
+          ))}
+        </svg>
         <InstallButton />
       </header>
 

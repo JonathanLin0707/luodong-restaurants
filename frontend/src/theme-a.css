@@ -1,0 +1,407 @@
+/* ==========================================================================
+   方向 A：夜市暖色。深炭黑底、燈籠紅橘主色、琥珀金點綴。
+   只覆寫顏色與質感，版面與尺寸沿用 index.css。主題檔排在 index.css 之後載入。
+   對比（已算過）：
+   - 本文 #fbf1e3 於 #221913 ≈ 15:1；次要文字 #cdb9a0 於 #221913 ≈ 8.6:1
+   - 白字於 #c2410c（主按鈕）≈ 5.2:1；#fdba74 於 #221913 ≈ 9:1
+   - 價位 #fbbf24 於 #3d2a0c ≈ 8.4:1；營業中 #86efac 於 #14321f ≈ 10:1
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --color-primary: #c2410c;          /* 燈籠紅橘：白字按鈕 5.2:1 */
+  --color-primary-strong: #9a3412;
+  --color-primary-soft: #3a2014;
+  --color-primary-ink: #fdba74;      /* 在深底上當文字用 */
+  --color-warm: #fbbf24;             /* 琥珀金：價位、收藏 */
+  --color-warm-soft: #3d2a0c;
+  --color-star: #fbbf24;
+  --color-text: #fbf1e3;
+  --color-text-muted: #cdb9a0;
+  --color-border: #3d2c20;
+  --color-surface: #221913;
+  --color-page: #140f0c;
+  --color-success-ink: #86efac;
+  --color-success-soft: #14321f;
+  --color-danger: #fca5a5;
+  --color-danger-soft: #3b1414;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body {
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+/* 夜市地面：極淡的點狀紋理，不影響可讀性 */
+body {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-color: var(--color-page);
+}
+
+/* ===== 標題：夜市招牌，深紅到炭黑的漸層＋掛在底邊的燈籠列 ===== */
+.app-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1c0c05 0%, #5c2410 60%, #7c2d12 100%);
+  color: #fff8ee;
+  border-bottom: 3px solid #f59e0b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fff8ee;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+  .app-header h1 {
+    font-size: 1.9rem;
+  }
+}
+
+.app-subtitle {
+  color: #fed7aa;
+}
+
+.app-brand {
+  position: relative;
+  z-index: 1;
+}
+
+.night-lanterns {
+  order: 3;
+  flex: 1 0 100%;
+  width: 100%;
+  height: 40px;
+  margin-top: var(--space-1);
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.night-lanterns .lantern-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: lantern-sway 4.2s ease-in-out infinite;
+}
+
+.night-lanterns .lantern-swing:nth-child(2) {
+  animation-delay: -1.4s;
+}
+
+.night-lanterns .lantern-swing:nth-child(3) {
+  animation-delay: -2.6s;
+}
+
+@keyframes lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.install-app-button {
+  border: 1px solid #fed7aa;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff8ee;
+}
+
+.install-app-button:hover {
+  background: rgba(251, 191, 36, 0.2);
+}
+
+.install-app-button:focus-visible {
+  outline-color: #fde68a;
+  box-shadow: 0 0 0 5px #7c2d12;
+}
+
+/* ===== 篩選與地點卡片：深色面板，像攤位的菜單牆 ===== */
+.location-picker,
+.controls,
+.favorites-panel {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.location-picker label,
+.radius-control label,
+.sort-control > label,
+.category-filter-label {
+  color: var(--color-text-muted);
+}
+
+.location-search-container .location-search-input,
+.sort-control select {
+  background: #1a130f;
+  color: var(--color-text);
+  border-color: #5a4330;
+}
+
+.location-listbox {
+  background: #1a130f;
+  border-color: #5a4330;
+}
+
+.location-option:hover,
+.location-option-active {
+  background: #3a2014;
+  color: #fed7aa;
+}
+
+.use-current-location-button,
+.clear-filters-button,
+.candidate-actions button,
+.favorite-button,
+.favorite-map-link,
+.favorite-remove,
+.load-more-button {
+  background: #1a130f;
+  border-color: #7c4a2a;
+  color: var(--color-primary-ink);
+}
+
+.clear-filters-button {
+  color: var(--color-text);
+  border-color: #5a4330;
+}
+
+.use-current-location-button:hover:not(:disabled),
+.clear-filters-button:hover,
+.candidate-actions button:hover,
+.favorite-button:hover,
+.favorite-map-link:hover,
+.favorite-remove:hover,
+.load-more-button:hover:not(:disabled),
+.favorites-toggle:hover {
+  background: #3a2014;
+}
+
+.google-search-details summary,
+.favorites-toggle {
+  color: var(--color-primary-ink);
+}
+
+.favorites-toggle {
+  color: var(--color-text);
+}
+
+.open-now-control {
+  border-color: #5a4330;
+  color: var(--color-text);
+}
+
+.radius-control input[type='range'],
+.open-now-control input {
+  accent-color: #f59e0b;
+}
+
+/* 分類膠囊：未選是描邊，選取是燈籠紅 */
+.category-chip {
+  background: #1a130f;
+  border-color: #7c2d12;
+  color: var(--color-primary-ink);
+  font-weight: 600;
+}
+
+.category-chip:hover:not(.is-active) {
+  background: #3a2014;
+}
+
+.category-chip.is-active {
+  background: #c2410c;
+  border-color: #fb923c;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.25);
+}
+
+.chip-emoji {
+  display: inline-block;
+  margin-right: 0.3rem;
+}
+
+.draw-candidates-button {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #1c0c05;
+  font-weight: 800;
+}
+
+.draw-candidates-button:hover:not(:disabled) {
+  background: #fbbf24;
+}
+
+.draw-candidates-button:disabled {
+  background: #2a201a;
+  border-color: #4a3828;
+  color: #8a7560;
+}
+
+.load-more-button:disabled {
+  background: #1a130f;
+  border-color: #4a3828;
+  color: #8a7560;
+}
+
+.candidate-banner {
+  background: #3a2014;
+  border-color: #7c2d12;
+}
+
+.candidate-banner-text {
+  color: #fed7aa;
+}
+
+.favorite-info strong,
+.favorite-info span,
+.favorite-item {
+  color: var(--color-text);
+}
+
+.favorite-info span {
+  color: var(--color-text-muted);
+}
+
+.favorite-item {
+  border-top-color: var(--color-border);
+}
+
+.favorite-button-active {
+  background: var(--color-warm-soft);
+  border-color: var(--color-warm);
+  color: var(--color-warm);
+}
+
+/* ===== 地圖：地圖本身仍是亮色，用琥珀色外框框起來 ===== */
+.map-container {
+  background: #2a2019;
+  border: 2px solid #5b3f2c;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.08), var(--shadow-md);
+}
+
+/* ===== 餐廳卡片：小攤招牌 ===== */
+.restaurant-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.restaurant-card:hover {
+  border-color: #6b4a33;
+  box-shadow: var(--shadow-md);
+}
+
+.restaurant-card-selected {
+  background: #2b1f16;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 1px #f59e0b, var(--shadow-md);
+}
+
+.restaurant-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #fff8ee;
+}
+
+/* 評分：大徽章，數字醒目，星星只是裝飾 */
+.restaurant-rating {
+  align-items: center;
+}
+
+.rating-number {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 8px;
+  background: #c2410c;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.rating-count,
+.restaurant-address,
+.distance {
+  color: var(--color-text-muted);
+}
+
+.category-tag {
+  background: #3a2014;
+  color: #fed7aa;
+}
+
+.open-status-closed {
+  background: #2a2a2a;
+  color: #d6d3d1;
+}
+
+.price-level {
+  background: var(--color-warm-soft);
+  color: #fbbf24;
+}
+
+.restaurant-card-actions {
+  border-top-color: var(--color-border);
+}
+
+.restaurant-skeleton li {
+  background: #2a201a;
+}
+
+/* ===== 狀態文字 ===== */
+.list-column > p[role='status'],
+.map-section > p[role='status'] {
+  color: var(--color-text-muted);
+}
+
+.list-column > div[role='alert'],
+.error-banner {
+  background: var(--color-danger-soft);
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+.empty-state {
+  color: var(--color-text-muted);
+}
+
+/* ===== 焦點框：深底上用亮黃，一定看得到 ===== */
+:focus-visible {
+  outline: 3px solid #fde68a;
+  outline-offset: 2px;
+}
+
+select:focus-visible,
+input:focus-visible {
+  outline-color: #fde68a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-lanterns .lantern-swing {
+    animation: none;
+  }
+}
+
+/* 「前往 Google 地圖」按鈕：base 寫死白底，主題文字是淺色，需改成橘底白字（#fff on #c2410c ≈ 5.2:1） */
+.open-maps-link {
+  background: #c2410c;
+  border-color: #fb923c;
+  color: #fff;
+}
+
+.open-maps-link:hover {
+  background: #9a3412;
+}
