@@ -405,3 +405,10 @@ input:focus-visible {
 .open-maps-link:hover {
   background: #9a3412;
 }
+
+/* 選中的卡片：暖色底＋橘色外框，與其他卡片一眼可分 */
+.restaurant-card-selected {
+  background: var(--color-primary-soft);
+  border-color: #fb923c;
+  box-shadow: 0 0 0 2px #fb923c;
+}
