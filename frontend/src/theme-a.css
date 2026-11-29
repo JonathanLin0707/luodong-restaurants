@@ -220,7 +220,7 @@ body {
 }
 
 .category-chip.is-active {
-  background: #c2410c;
+  background: #9a3412;
   border-color: #fb923c;
   color: #fff;
   box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.25);
@@ -378,15 +378,18 @@ body {
   color: var(--color-text-muted);
 }
 
-/* ===== 焦點框：深底上用亮黃，一定看得到 ===== */
-:focus-visible {
+/* ===== 焦點框：深底上用亮黃，一定看得到 =====
+   index.css 的 button/role=button/select/input/summary:focus-visible 選擇器優先權較高，
+   這裡用同樣（或更高）的選擇器才蓋得過去，顏色才會真的是亮黃。 */
+:focus-visible,
+[role='button']:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.restaurant-card-main:focus-visible {
   outline: 3px solid #fde68a;
   outline-offset: 2px;
-}
-
-select:focus-visible,
-input:focus-visible {
-  outline-color: #fde68a;
 }
 
 @media (prefers-reduced-motion: reduce) {
