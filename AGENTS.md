@@ -33,7 +33,7 @@ cd frontend && npm install && npm test && npm run build
 - 2026-11-28 PWA（可安裝）已合併 main（`ec348e6`，Atlas 審、Ada 簽核、Rigel 獨立 QA 本機項目全 PASS：後端 107/107、前端 183/183）。待 Jonathan 在 Render 正式網址用手機（Android／iPhone）實測安裝。內容：manifest、圖示、手寫 `sw.js`（只快取離線頁／assets／圖示，不碰 `/api` 與外部網域）、「安裝成 App」按鈕、後端 static 標頭與副檔名 404。PWA 出事時的回退：部署「自我 unregister＋清快取」的 `sw.js`（README「回退預案」），不能只刪檔。
 
 - 2026-11-29 PWA 結案：Jonathan 回報正式網址運作正常，原「待 Render 正式網址與真機實測」項目改為已結案。
-- 2026-11-29 UI 美術改版（分支 `feature/ui-polish`，純視覺：CSS 變數、品牌標題列、篩選區卡片、餐廳卡片、骨架與狀態樣式），功能與 API 不變。
+- 2026-11-29 UI 改版上線：Jonathan 嫌第一輪（`feature/ui-polish`）變化不夠，改做 A「夜市暖色」／B「美食雜誌風」兩案，Jonathan 選 A。A 版（深色底＋燈籠橘、標題燈籠裝飾、大評分徽章、emoji 分類，樣式在 `frontend/src/theme-a.css`）頂端 `4c9555c` 已 fast-forward 合併 main。Atlas 審、Rigel 獨立 QA PASS（後端 107/107、前端 183/183、build、390px 不橫捲、焦點框 13.86:1、選中膠囊白字 ≥5.32:1、減少動態停燈籠、地圖不重掛載、SW 換版拿到新樣式）。未驗：真機、真實 Google 地圖、768～1099px。B 案分支 `feature/ui-bold-b` 未採用。功能與 API 不變。
 
 ## 還沒做完的事
 - 前端偶發 1 筆測試失敗（出現過兩次、無法重現），列間歇性待觀察。
