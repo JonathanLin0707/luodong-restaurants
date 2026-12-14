@@ -33,12 +33,11 @@ cd frontend && npm install && npm test && npm run build
 - 2026-11-28 PWA（可安裝）已合併 main（`ec348e6`，Atlas 審、Ada 簽核、Rigel 獨立 QA 本機項目全 PASS：後端 107/107、前端 183/183）。待 Jonathan 在 Render 正式網址用手機（Android／iPhone）實測安裝。內容：manifest、圖示、手寫 `sw.js`（只快取離線頁／assets／圖示，不碰 `/api` 與外部網域）、「安裝成 App」按鈕、後端 static 標頭與副檔名 404。PWA 出事時的回退：部署「自我 unregister＋清快取」的 `sw.js`（README「回退預案」），不能只刪檔。
 
 - 2026-11-29 PWA 結案：Jonathan 回報正式網址運作正常，原「待 Render 正式網址與真機實測」項目改為已結案。
-- 2026-11-29 UI 改版上線：Jonathan 嫌第一輪（`feature/ui-polish`）變化不夠，改做 A「夜市暖色」／B「美食雜誌風」兩案，Jonathan 選 A。A 版（深色底＋燈籠橘、標題燈籠裝飾、大評分徽章、emoji 分類，樣式在 `frontend/src/theme-a.css`）頂端 `4c9555c` 已 fast-forward 合併 main。Atlas 審、Rigel 獨立 QA PASS（後端 107/107、前端 183/183、build、390px 不橫捲、焦點框 13.86:1、選中膠囊白字 ≥5.32:1、減少動態停燈籠、地圖不重掛載、SW 換版拿到新樣式）。未驗：真機、真實 Google 地圖、768～1099px。B 案分支 `feature/ui-bold-b` 未採用。功能與 API 不變。
+- 2026-11-29 UI 改版上線：Jonathan 嫌第一輪（`feature/ui-polish`）變化不夠，改做 A「夜市暖色」／B「美食雜誌風」兩案，Jonathan 選 A。A 版（深色底＋燈籠橘、標題燈籠裝飾、大評分徽章、emoji 分類，樣式在 `frontend/src/theme-a.css`）頂端 `4c9555c` 已 fast-forward 合併 main。Atlas 審、Rigel 獨立 QA PASS（後端 107/107、前端 183/183、build、390px 不橫捲、焦點框 13.86:1、選中膠囊白字 ≥5.32:1、減少動態停燈籠、地圖不重掛載、SW 換版拿到新樣式）。未驗：真機、真實 Google 地圖（768～1099px 已於 2026-12-14 驗過）。B 案分支 `feature/ui-bold-b` 未採用。功能與 API 不變。
 
 ## 還沒做完的事
-- [ ] 2026-12-14 Iris 視覺審查（Ada 排入）：餐廳卡片 hover 加 `translateY(-2px)`（`frontend/src/index.css` `.restaurant-card:hover`）。Pixel 實作、Rigel 驗收。
-- [ ] 2026-12-14 同上：地址開頭郵遞區號後補一個空格（只改顯示，卡片與 `App.jsx` 的清單都要）。Pixel 實作、Rigel 驗收。
-- [ ] 上兩項驗收時，Rigel 用開發者工具精確 768px 驗雙欄與地圖固定（補 768～1099px 未驗項）。
+- [x] 2026-12-14 Iris 視覺審查兩項已併 main（`f035c9a`）：卡片 hover 上浮 2px、地址郵遞區號後補空格。前端 191/191、後端 107/107、build 通過；Rigel 以假資料驗郵遞區號、390px、鍵盤、768／1099px 雙欄與地圖固定通過（768～1099px 未驗項結案）。
+- 已知限制（Ada 接受）：768px 以上清單捲到某張卡貼齊上緣時，hover 上浮會被捲動框裁掉約 2.4px。真實 Google 資料、真機、Safari／Firefox 未驗。
 - 前端偶發 1 筆測試失敗（出現過兩次、無法重現），列間歇性待觀察。
 ## 所有專案共用規則（開工前必讀）
 
