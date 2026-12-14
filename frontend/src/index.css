@@ -655,6 +655,10 @@ body {
     flex: 1 1 50%;
     max-height: min(640px, calc(100dvh - 2rem));
     overflow-y: auto;
+    /* hover 上浮 2px、選中卡外框 1px 會被捲動容器裁掉：上方留 4px 內距，
+       再用等量負外距抵銷，卡片靜止位置與地圖欄上緣維持不變 */
+    padding-top: 4px;
+    margin-top: -4px;
     padding-right: var(--space-1);
     scrollbar-gutter: stable;
   }
