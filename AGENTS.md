@@ -36,6 +36,9 @@ cd frontend && npm install && npm test && npm run build
 - 2026-11-29 UI 改版上線：Jonathan 嫌第一輪（`feature/ui-polish`）變化不夠，改做 A「夜市暖色」／B「美食雜誌風」兩案，Jonathan 選 A。A 版（深色底＋燈籠橘、標題燈籠裝飾、大評分徽章、emoji 分類，樣式在 `frontend/src/theme-a.css`）頂端 `4c9555c` 已 fast-forward 合併 main。Atlas 審、Rigel 獨立 QA PASS（後端 107/107、前端 183/183、build、390px 不橫捲、焦點框 13.86:1、選中膠囊白字 ≥5.32:1、減少動態停燈籠、地圖不重掛載、SW 換版拿到新樣式）。未驗：真機、真實 Google 地圖、768～1099px。B 案分支 `feature/ui-bold-b` 未採用。功能與 API 不變。
 
 ## 還沒做完的事
+- [ ] 2026-12-14 Iris 視覺審查（Ada 排入）：餐廳卡片 hover 加 `translateY(-2px)`（`frontend/src/index.css` `.restaurant-card:hover`）。Pixel 實作、Rigel 驗收。
+- [ ] 2026-12-14 同上：地址開頭郵遞區號後補一個空格（只改顯示，卡片與 `App.jsx` 的清單都要）。Pixel 實作、Rigel 驗收。
+- [ ] 上兩項驗收時，Rigel 用開發者工具精確 768px 驗雙欄與地圖固定（補 768～1099px 未驗項）。
 - 前端偶發 1 筆測試失敗（出現過兩次、無法重現），列間歇性待觀察。
 ## 所有專案共用規則（開工前必讀）
 
