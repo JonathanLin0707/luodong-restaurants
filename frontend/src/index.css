@@ -710,6 +710,7 @@ body {
 
 .restaurant-card:hover {
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .restaurant-card-selected {

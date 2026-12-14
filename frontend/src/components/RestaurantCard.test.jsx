@@ -158,3 +158,12 @@ describe('RestaurantCard - 互動', () => {
     expect(button).toHaveTextContent('已收藏')
   })
 })
+
+describe('RestaurantCard - 地址郵遞區號顯示', () => {
+  it('郵遞區號後顯示空格，但不改傳入的資料', () => {
+    const r = base({ address: '265台灣宜蘭縣羅東鎮民權路1號' })
+    render(<RestaurantCard restaurant={r} onSelect={vi.fn()} onOpenMaps={vi.fn()} />)
+    expect(screen.getByText('265 台灣宜蘭縣羅東鎮民權路1號')).toBeInTheDocument()
+    expect(r.address).toBe('265台灣宜蘭縣羅東鎮民權路1號')
+  })
+})

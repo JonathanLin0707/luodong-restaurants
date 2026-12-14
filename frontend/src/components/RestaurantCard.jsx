@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { formatAddress } from '../address.js'
 
 const PRICE_LABELS = ['免費', '便宜', '中等', '昂貴', '非常昂貴']
 
@@ -92,7 +93,7 @@ export default function RestaurantCard({ restaurant, isSelected, onSelect, onOpe
             {userRatingsTotal != null ? ` (${userRatingsTotal} 則評論)` : ' (尚無評論)'}
           </span>
         </p>
-        <p className="restaurant-address">{address}</p>
+        <p className="restaurant-address">{formatAddress(address)}</p>
         <span className="category-tag">{category}</span>
 
         <div className="restaurant-meta">

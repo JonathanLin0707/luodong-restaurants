@@ -9,6 +9,7 @@ import InstallButton from './components/InstallButton.jsx'
 import { fetchRestaurants } from './api.js'
 import { parseAppUrl, syncAppUrl } from './urlState.js'
 import { loadFavorites, removeFavorite, saveFavorites, toggleFavorite } from './favorites.js'
+import { formatAddress } from './address.js'
 
 const CANDIDATE_COUNT = 5
 const MAX_PAGES = 3
@@ -280,7 +281,7 @@ export default function App() {
                   <span className='favorite-info'>
                     <strong>{item.name}</strong>
                     <span>・{item.category}</span>
-                    <span>・{item.address}</span>
+                    <span>・{formatAddress(item.address)}</span>
                   </span>
                   <button
                     type='button'
